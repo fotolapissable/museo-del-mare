@@ -160,7 +160,7 @@
   footer a{color:var(--orange);text-decoration:none;font-weight:600;}
   .divider{height:1px;background:rgba(200,129,58,0.3);margin:22px 0;}
 
-  #map, #map-porto, #map-giusy{
+  #map, #map-porto, #map-giusy, #map-gnomo{
     width:100%;height:460px;border-radius:14px;overflow:hidden;
     border:1px solid rgba(143,165,182,0.3);margin-bottom:12px;
   }
@@ -340,6 +340,23 @@
       </div>
       <p class="card-desc" data-en="A short article bringing together the species, the ancient harbour and the historic route — a good place to start before exploring the full museum.">Un articolo breve che riunisce specie, porto antico e percorso storico — un buon punto di partenza prima di esplorare il museo per intero.</p>
       <a class="card-link" href="https://debonair-stilton-413.notion.site/42084f34c21981399ff9c00538524754" target="_blank" data-en="Read the article (in Italian) →">Leggi l'articolo →</a>
+    </div>
+
+    <div class="section-label" data-en="THE SUNDIAL SEAFRONT">IL LUNGOMARE GNOMONICO</div>
+    <h2 class="section-title" data-en="Seven sundials to the sea">Sette orologi solari verso il mare</h2>
+    <p class="section-intro" data-en="From the Sacra Lettera square to the church of Torre Archirafi, about 3&nbsp;km of seafront host seven sundials — by number of instruments, a case with no equal among the world's seafronts. Curated by the Raccontare la Scienza association.">Dalla piazzetta della Sacra Lettera alla chiesa di Torre Archirafi, circa 3&nbsp;km di lungomare ospitano sette orologi solari: per numero di strumenti, un caso che non ha eguali tra i lungomari del mondo. A cura dell'Associazione Culturale Raccontare la Scienza.</p>
+    <div class="map-wrap">
+      <div id="map-gnomo"></div>
+    </div>
+    <div class="steps" id="steps-gnomo"></div>
+    <div class="note-box" data-en="☀️ The &quot;Lungomare Gnomonico&quot; is listed in the national sundial atlas sundialatlas.eu, which records 36,600 sundials from 111 countries: Riposto has the highest number of any town in the Province of Catania. <a href=&quot;http://sundialatlas.net/atlas.php?cmbm=7&quot; target=&quot;_blank&quot; style=&quot;color:var(--orange);font-weight:600;&quot;>See it on the atlas →</a> Texts by Dr. Salvatore Santoro, Raccontare la Scienza association.">☀️ Il "Lungomare Gnomonico" è censito nell'atlante nazionale degli orologi solari sundialatlas.eu, che ne riporta 36.600 da 111 Stati: Riposto è la città con più orologi solari della Provincia di Catania. <a href="http://sundialatlas.net/atlas.php?cmbm=7" target="_blank" style="color:var(--orange);font-weight:600;">Vedi sull'atlante →</a> Testi del Dott. Salvatore Santoro, Associazione Raccontare la Scienza.</div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon">🌐</div>
+        <div><p class="card-name" data-en="An eighth instrument, still to be placed">Un ottavo strumento, ancora da collocare</p><p class="card-meta" data-en="Equatorial armillary-sphere sundial">Orologio solare equatoriale a sfera armillare</p></div>
+      </div>
+      <p class="card-desc" data-en="Designed by Prof. Gioacchino Copani and built in steel by the Marimass company: meant for one of the four corners at the base of the Monument to the Fallen at Sea, still being completed. Meanwhile it is kept at the Circolo Ufficiali della Marina Mercantile.">Ideato dal Prof. Gioacchino Copani e realizzato in acciaio dalla Ditta Marimass: destinato a uno dei quattro angoli alla base del Monumento ai Caduti in Mare, ancora in fase di completamento. Nell'attesa è custodito nella sede del Circolo Ufficiali della Marina Mercantile.</p>
     </div>
   </section>
 
@@ -1731,6 +1748,83 @@ function initMapGiusy(){
   L.polyline(pts, {color:'#6FA8BF', weight:2.5, opacity:0.8, dashArray:'4,6'}).addTo(mapGiusy);
 }
 
+// ==========================================
+// PERCORSO GNOMONICO: i 7 orologi solari (OS) del lungomare di Riposto, dalla
+// piazzetta della Sacra Lettera alla chiesa della Madonna del Rosario a Torre Archirafi.
+// Testi del Dott. Salvatore Santoro (Associazione Culturale Raccontare la Scienza), dicembre 2026.
+// Coordinate da luoghi reali (chiesa, piazza, istituto nautico, porto, Capitaneria, chiesa di Torre
+// Archirafi); per la casa privata al civico 55/A (nessun luogo pubblico) posizione stimata sul lungomare.
+// ==========================================
+const gnomonStops = [
+  {lat:37.733335, lng:15.204870,
+   it:{name:'OS analemmatico', place:'Piazzetta della Sacra Lettera', period:'2010 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'Il primo OS voluto dall\'Associazione Raccontare la Scienza, in ricordo del socio fondatore Franco Costarelli, scomparso prematuramente.'},
+   en:{name:'Analemmatic sundial', place:'Sacra Lettera square', period:'2010 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'The first sundial commissioned by the Raccontare la Scienza association, in memory of founding member Franco Costarelli, who died prematurely.'}},
+  {lat:37.7323854, lng:15.2051169,
+   it:{name:'OS verticale declinante', place:'Piazza del Commercio', period:'2015 · Dott. Giovanni Brinch (Ragusa)',
+       desc:'"Horas tibi serenas" — segna le ore con i segni zodiacali, dove il centro antico incontra il lungomare.'},
+   en:{name:'Vertical declining sundial', place:'Piazza del Commercio', period:'2015 · Dr. Giovanni Brinch (Ragusa)',
+       desc:'"Horas tibi serenas" — marks the hours with the zodiac signs, where the old town meets the seafront.'}},
+  {lat:37.7311325, lng:15.2053937,
+   it:{name:'OS polare', place:'Istituto Tecnico Nautico "Luigi Rizzo"', period:'2015 · Geom. Michele Trobia (Catania)',
+       desc:'Sul tratto di lungomare davanti alla scuola che forma i futuri marittimi della città.'},
+   en:{name:'Polar sundial', place:'"Luigi Rizzo" Nautical Institute', period:'2015 · Michele Trobia (Catania)',
+       desc:'On the stretch of seafront facing the school that trains the city\'s future seafarers.'}},
+  {lat:37.7280685, lng:15.2097742,
+   it:{name:'OS analemmatico', place:'Area portuale della Marina di Riposto', period:'2012 · Istituto Statale d\'Arte di Giarre',
+       desc:'Realizzato da docenti e studenti dell\'istituto, all\'interno del porto turistico.'},
+   en:{name:'Analemmatic sundial', place:'Marina di Riposto harbour area', period:'2012 · Istituto Statale d\'Arte di Giarre',
+       desc:'Built by teachers and students of the art school, inside the marina.'}},
+  {lat:37.72780, lng:15.20950,
+   it:{name:'OS verticale declinante', place:'Civico 55/A del lungomare', period:'2014 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'Nel cortile interno di un\'abitazione privata; posizione indicativa, non è visitabile.'},
+   en:{name:'Vertical declining sundial', place:'No. 55/A on the seafront', period:'2014 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'In the inner courtyard of a private home; approximate position, not open to visitors.'}},
+  {lat:37.7275803, lng:15.2090596,
+   it:{name:'OS verticale declinante', place:'Capitaneria di Porto', period:'2002 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'Il primo OS realizzato in città, sulla parete sud dell\'edificio — nove anni prima del resto del percorso.'},
+   en:{name:'Vertical declining sundial', place:'Harbour Master\'s Office', period:'2002 · Prof. Francesco Lo Sciuto (San Daniele del Friuli)',
+       desc:'The first sundial built in town, on the south wall of the building — nine years before the rest of the route began.'}},
+  {lat:37.710320, lng:15.218190,
+   it:{name:'OS artistico verticale declinante', place:'Chiesa della Madonna del Rosario, Torre Archirafi', period:'2012 · Prof. Sebastiano Trovato (Livorno)',
+       desc:'Scelto con un concorso nazionale di idee fra 11 progetti arrivati da tutta Italia; chiude il percorso sulla parete sud della chiesa.'},
+   en:{name:'Artistic vertical declining sundial', place:'Church of the Madonna del Rosario, Torre Archirafi', period:'2012 · Prof. Sebastiano Trovato (Livorno)',
+       desc:'Chosen through a national design competition among 11 entries from across Italy; it closes the route on the church\'s south wall.'}},
+];
+const gnomonUrl = 'http://sundialatlas.net/atlas.php?cmbm=7';
+const gnomonLinkTxt = () => LANG === 'en' ? 'See it on the sundial atlas →' : 'Vedi sull\'atlante degli orologi solari →';
+let mapGnomo = null;
+function gnomonPopup(s, i){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  return `<b>${i+1}. ${s[L_].name}</b>${s[L_].place} · ${s[L_].period}<br><a href="${gnomonUrl}" target="_blank" rel="noopener">${gnomonLinkTxt()}</a>`;
+}
+function renderGnomo(){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  const el = document.getElementById('steps-gnomo');
+  if (el) el.innerHTML = gnomonStops.map((s,i) => `
+    <div class="step">
+      ${i < gnomonStops.length-1 ? '<div class="step-line"></div>' : ''}
+      <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
+      <div class="step-body"><b>${s[L_].name}</b><span>${s[L_].place} · ${s[L_].period}</span><span>${s[L_].desc}</span></div>
+    </div>`).join('');
+  gnomonStops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(gnomonPopup(s,i)); });
+}
+function initMapGnomo(){
+  if (mapGnomo || typeof L === 'undefined') return;
+  mapGnomo = L.map('map-gnomo', {zoomControl:true});
+  mapGnomo.attributionControl.setPrefix(false);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(mapGnomo);
+  const pts = [];
+  gnomonStops.forEach((s,i) => {
+    pts.push([s.lat, s.lng]);
+    const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'', html:`<div class="mk-stop mk-storia">${i+1}</div>`, iconSize:[24,24], iconAnchor:[12,12]})}).addTo(mapGnomo);
+    m.bindPopup(gnomonPopup(s,i));
+    s.marker = m;
+  });
+  if (pts.length) mapGnomo.fitBounds(pts, {padding:[34,34], maxZoom:16});
+}
+
 const list = document.getElementById('specie-list');
 function renderSpecie(){
   list.innerHTML = specie.map(s => {
@@ -1956,7 +2050,8 @@ function showTab(name){
   if (name === 'storia') {
     initMapGiusy();
     initMapPorto();
-    setTimeout(() => { if (mapGiusy) mapGiusy.invalidateSize(); if (mapPorto) mapPorto.invalidateSize(); }, 60);
+    initMapGnomo();
+    setTimeout(() => { if (mapGiusy) mapGiusy.invalidateSize(); if (mapPorto) mapPorto.invalidateSize(); if (mapGnomo) mapGnomo.invalidateSize(); }, 60);
   }
 }
 
@@ -2025,7 +2120,7 @@ function setLang(l){
   document.getElementById('avvisi-btn').textContent = watchId !== null ? t('alertsOn') : t('alerts');
   document.getElementById('install-text').textContent = isIOS ? t('installIOS') : t('install');
   document.getElementById('nearest-box').classList.remove('show');
-  renderSpecie(); renderSteps(); renderGiusy(); renderPorto();
+  renderSpecie(); renderSteps(); renderGiusy(); renderPorto(); renderGnomo();
   stops.forEach(s => { if (s.marker) s.marker.setPopupContent(popupHtml(s)); });
   try { aggiornaAstro(); } catch(e){}
 }
