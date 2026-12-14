@@ -349,7 +349,7 @@
       <div id="map-gnomo"></div>
     </div>
     <div class="steps" id="steps-gnomo"></div>
-    <div class="note-box" data-en="☀️ The &quot;Lungomare Gnomonico&quot; is listed in the national sundial atlas sundialatlas.eu, which records 36,600 sundials from 111 countries: Riposto has the highest number of any town in the Province of Catania. <a href=&quot;http://sundialatlas.net/atlas.php?cmbm=7&quot; target=&quot;_blank&quot; style=&quot;color:var(--orange);font-weight:600;&quot;>See it on the atlas →</a> Texts by Dr. Salvatore Santoro, Raccontare la Scienza association.">☀️ Il "Lungomare Gnomonico" è censito nell'atlante nazionale degli orologi solari sundialatlas.eu, che ne riporta 36.600 da 111 Stati: Riposto è la città con più orologi solari della Provincia di Catania. <a href="http://sundialatlas.net/atlas.php?cmbm=7" target="_blank" style="color:var(--orange);font-weight:600;">Vedi sull'atlante →</a> Testi del Dott. Salvatore Santoro, Associazione Raccontare la Scienza.</div>
+    <div class="note-box" data-en="☀️ The &quot;Lungomare Gnomonico&quot; is listed in the international sundial atlas (Sundial Atlas), which records over 36,600 sundials from 111 countries: Riposto has the highest number of any town in the Province of Catania. Texts by Dr. Salvatore Santoro, Raccontare la Scienza association. <a href=&quot;https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb&quot; target=&quot;_blank&quot; style=&quot;color:var(--orange);font-weight:600;&quot;>Full text on Notion →</a>">☀️ Il "Lungomare Gnomonico" è censito nell'atlante internazionale degli orologi solari (Sundial Atlas), che ne riporta oltre 36.600 da 111 Stati: Riposto è la città con più orologi solari della Provincia di Catania. Testi del Dott. Salvatore Santoro, Associazione Raccontare la Scienza. <a href="https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb" target="_blank" style="color:var(--orange);font-weight:600;">Testo completo su Notion →</a></div>
 
     <div class="card">
       <div class="card-top">
@@ -1792,8 +1792,8 @@ const gnomonStops = [
    en:{name:'Artistic vertical declining sundial', place:'Church of the Madonna del Rosario, Torre Archirafi', period:'2012 · Prof. Sebastiano Trovato (Livorno)',
        desc:'Chosen through a national design competition among 11 entries from across Italy; it closes the route on the church\'s south wall.'}},
 ];
-const gnomonUrl = 'http://sundialatlas.net/atlas.php?cmbm=7';
-const gnomonLinkTxt = () => LANG === 'en' ? 'See it on the sundial atlas →' : 'Vedi sull\'atlante degli orologi solari →';
+const gnomonUrl = 'https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb';
+const gnomonLinkTxt = () => LANG === 'en' ? 'Open the full page (in Italian) →' : 'Scopri la scheda →';
 let mapGnomo = null;
 function gnomonPopup(s, i){
   const L_ = LANG === 'en' ? 'en' : 'it';
@@ -1806,7 +1806,7 @@ function renderGnomo(){
     <div class="step">
       ${i < gnomonStops.length-1 ? '<div class="step-line"></div>' : ''}
       <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
-      <div class="step-body"><b>${s[L_].name}</b><span>${s[L_].place} · ${s[L_].period}</span><span>${s[L_].desc}</span></div>
+      <div class="step-body"><b>${s[L_].name}</b><span>${s[L_].place} · ${s[L_].period}</span><span>${s[L_].desc}</span><span><a href="${gnomonUrl}" target="_blank" rel="noopener">${gnomonLinkTxt()}</a></span></div>
     </div>`).join('');
   gnomonStops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(gnomonPopup(s,i)); });
 }
