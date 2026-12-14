@@ -160,7 +160,7 @@
   footer a{color:var(--orange);text-decoration:none;font-weight:600;}
   .divider{height:1px;background:rgba(200,129,58,0.3);margin:22px 0;}
 
-  #map, #map-porto, #map-giusy, #map-gnomo{
+  #map, #map-storia{
     width:100%;height:460px;border-radius:14px;overflow:hidden;
     border:1px solid rgba(143,165,182,0.3);margin-bottom:12px;
   }
@@ -185,6 +185,13 @@
     background:rgba(143,165,182,0.1);border:1px solid rgba(143,165,182,0.3);
     border-radius:10px;padding:11px 13px;font-size:11.5px;line-height:1.5;color:var(--grayblue);margin-bottom:16px;
   }
+  .trail-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
+  .trail-pill{
+    background:rgba(143,165,182,0.12);border:1px solid rgba(143,165,182,0.3);color:var(--grayblue);
+    font-family:var(--sans);font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:20px;
+    cursor:pointer;white-space:nowrap;
+  }
+  .trail-pill.active{background:var(--orange);color:var(--navy);border-color:var(--orange);}
   .map-wrap{position:relative;}
   .locate-btn{
     display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
@@ -296,68 +303,22 @@
 
   <!-- STORIA -->
   <section id="storia">
-    <div class="section-label" data-en="THE HISTORIC ROUTE">IL PERCORSO STORICO</div>
-    <h2 class="section-title" data-en="Four stops through the old town">Quattro tappe nel centro antico</h2>
-    <p class="section-intro" data-en="From the Sanctuary of the Sacra Lettera to Largo Bagni, through Riposto's old town — curated by Giusy Elvira Maria Bonaccorso.">Dal Santuario della Sacra Lettera a Largo Bagni, nel centro antico di Riposto — a cura di Giusy Elvira Maria Bonaccorso.</p>
+    <div class="section-label" data-en="HISTORY &amp; CULTURE">STORIA E CULTURA</div>
+    <h2 class="section-title" data-en="Three routes through time">Tre percorsi nel tempo</h2>
+    <p class="section-intro" data-en="The old town, the river harbour of Mascali, and the sundial seafront: choose a route to see it on the map.">Il centro antico, il porto fluviale di Mascali e il lungomare degli orologi solari: scegli un percorso per vederlo sulla mappa.</p>
+
+    <div class="trail-pills" id="trail-pills"></div>
+
+    <div class="section-label" id="trail-section-label"></div>
+    <h2 class="section-title" id="trail-title"></h2>
+    <p class="section-intro" id="trail-intro"></p>
 
     <div class="map-wrap">
-      <div id="map-giusy"></div>
+      <div id="map-storia"></div>
     </div>
-    <div class="steps" id="steps-giusy"></div>
-    <div class="note-box" data-en="📍 The four real stops of Giusy Elvira Maria Bonaccorso's Historic Route, from the Sanctuary of the Sacra Lettera to Largo Bagni, in Riposto's old town — from her degree thesis (Genoa, 2025). <a href=&quot;https://debonair-stilton-413.notion.site/RIPOSTO-Percorso-Storico-40784f34c21981ce886ffab7fbac6a8e&quot; target=&quot;_blank&quot; style=&quot;color:var(--orange);font-weight:600;&quot;>Full text on Notion →</a>">📍 Le quattro tappe reali del Percorso Storico di Giusy Elvira Maria Bonaccorso, dal Santuario della Sacra Lettera a Largo Bagni, nel centro antico di Riposto — dalla sua tesi di laurea (Genova, 2025). <a href="https://debonair-stilton-413.notion.site/RIPOSTO-Percorso-Storico-40784f34c21981ce886ffab7fbac6a8e" target="_blank" style="color:var(--orange);font-weight:600;">Testo completo su Notion →</a></div>
-
-    <div class="section-label" data-en="THE ANCIENT HARBOUR OF MASCALI">IL PORTO ANTICO DI MASCALI</div>
-    <h2 class="section-title" data-en="Millennia of history">Millenni di storia</h2>
-    <p class="section-intro" data-en="From the mountain to the sea: six stops in the ancient river port and shipyard of Mascali, told by architect Santa Sorbello.">Dal monte al mare: sei tappe nell’antico porto fluviale e cantieristico di Mascali, raccontato dall’arch. Santa Sorbello.</p>
-    <div class="map-wrap">
-      <div id="map-porto"></div>
-    </div>
-    <div class="steps" id="steps-porto"></div>
-        <div class="note-box" data-en="📍 The Malogrado towers no longer stand: their bases are still visible, on private land and not accessible. The map shows their presumed location. Texts from the material of architect Santa Sorbello.">📍 Le torri di Malogrado non sono più in piedi: restano visibili i basamenti, in terreni privati e non accessibili. Sulla mappa è indicata la posizione presunta. Testi dal materiale dell’arch. Santa Sorbello.</div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-icon">🗼</div>
-        <div><p class="card-name" data-en="Coastal defence system">Sistema difensivo costiero</p><p class="card-meta">Arch. Santa Sorbello</p></div>
-      </div>
-      <p class="card-desc" data-en="The watchtowers of the County of Mascali/Riposto from the 12th to the 20th century, by architect Santa Sorbello, formerly of the Catania Heritage Office (Soprintendenza per i Beni Culturali e Ambientali).">Le torri di guardia della Contea di Mascali/Riposto dal XII al XX secolo, a cura dell'arch. Santa Sorbello, già Soprintendenza per i Beni Culturali e Ambientali di Catania.</p>
-      <a class="card-link" href="https://debonair-stilton-413.notion.site/3a384f34c2198159a70be8a3bf150d71" target="_blank" data-en="Read the full card (in Italian) →">Scopri la scheda →</a>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-icon">⚒️</div>
-        <div><p class="card-name" data-en="Entrepreneurs">Imprenditori</p><p class="card-meta" data-en="Shipyards, shipowners, wine and barrels">Cantieri, armatori, vino e botti</p></div>
-      </div>
-      <p class="card-desc" data-en="Between the 19th and 20th centuries the harbour of Riposto was home to shipyards and shipping companies — and shipped Etna wine across the Mediterranean.">Tra Otto e Novecento il porto di Riposto ospitava cantieri navali e compagnie di navigazione — e imbarcava il vino etneo verso il resto del Mediterraneo.</p>
-      <a class="card-link" href="https://debonair-stilton-413.notion.site/3a384f34c21981c6bdeeed4d5581b0f7" target="_blank" data-en="Read the full card (in Italian) →">Scopri la scheda →</a>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-icon">🧭</div>
-        <div><p class="card-name" data-en="6 Revelations about the Sea of Riposto">6 Rivelazioni sul Mare di Riposto</p><p class="card-meta" data-en="A short read tying it all together">Una lettura rapida che unisce i due percorsi</p></div>
-      </div>
-      <p class="card-desc" data-en="A short article bringing together the species, the ancient harbour and the historic route — a good place to start before exploring the full museum.">Un articolo breve che riunisce specie, porto antico e percorso storico — un buon punto di partenza prima di esplorare il museo per intero.</p>
-      <a class="card-link" href="https://debonair-stilton-413.notion.site/42084f34c21981399ff9c00538524754" target="_blank" data-en="Read the article (in Italian) →">Leggi l'articolo →</a>
-    </div>
-
-    <div class="section-label" data-en="THE SUNDIAL SEAFRONT">IL LUNGOMARE GNOMONICO</div>
-    <h2 class="section-title" data-en="Seven sundials to the sea">Sette orologi solari verso il mare</h2>
-    <p class="section-intro" data-en="From the Sacra Lettera square to the church of Torre Archirafi, about 3&nbsp;km of seafront host seven sundials — by number of instruments, a case with no equal among the world's seafronts. Curated by the Raccontare la Scienza association.">Dalla piazzetta della Sacra Lettera alla chiesa di Torre Archirafi, circa 3&nbsp;km di lungomare ospitano sette orologi solari: per numero di strumenti, un caso che non ha eguali tra i lungomari del mondo. A cura dell'Associazione Culturale Raccontare la Scienza.</p>
-    <div class="map-wrap">
-      <div id="map-gnomo"></div>
-    </div>
-    <div class="steps" id="steps-gnomo"></div>
-    <div class="note-box" data-en="☀️ The &quot;Lungomare Gnomonico&quot; is listed in the international sundial atlas (Sundial Atlas), which records over 36,600 sundials from 111 countries: Riposto has the highest number of any town in the Province of Catania. Texts by Dr. Salvatore Santoro, Raccontare la Scienza association. <a href=&quot;https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb&quot; target=&quot;_blank&quot; style=&quot;color:var(--orange);font-weight:600;&quot;>Full text on Notion →</a>">☀️ Il "Lungomare Gnomonico" è censito nell'atlante internazionale degli orologi solari (Sundial Atlas), che ne riporta oltre 36.600 da 111 Stati: Riposto è la città con più orologi solari della Provincia di Catania. Testi del Dott. Salvatore Santoro, Associazione Raccontare la Scienza. <a href="https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb" target="_blank" style="color:var(--orange);font-weight:600;">Testo completo su Notion →</a></div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-icon">🌐</div>
-        <div><p class="card-name" data-en="An eighth instrument, still to be placed">Un ottavo strumento, ancora da collocare</p><p class="card-meta" data-en="Equatorial armillary-sphere sundial">Orologio solare equatoriale a sfera armillare</p></div>
-      </div>
-      <p class="card-desc" data-en="Designed by Prof. Gioacchino Copani and built in steel by the Marimass company: meant for one of the four corners at the base of the Monument to the Fallen at Sea, still being completed. Meanwhile it is kept at the Circolo Ufficiali della Marina Mercantile.">Ideato dal Prof. Gioacchino Copani e realizzato in acciaio dalla Ditta Marimass: destinato a uno dei quattro angoli alla base del Monumento ai Caduti in Mare, ancora in fase di completamento. Nell'attesa è custodito nella sede del Circolo Ufficiali della Marina Mercantile.</p>
-    </div>
+    <div class="steps" id="steps-storia"></div>
+    <div class="note-box" id="trail-notebox"></div>
+    <div id="trail-extra-cards"></div>
   </section>
 
   <!-- PESCATORI -->
@@ -1662,42 +1623,8 @@ const portoStops = [
    en:{name:'Church of Sant’Anna', period:'early 13th century · Norman–Swabian age',
        desc:'On the shore a lighthouse-chapel was built: together with S. Maria La Strada it created a line of sight and signals guaranteeing the anchorage. In the 16th century the engineer Spannocchi sighted a small tower beside it.'}}
 ];
-let mapPorto = null;
 const portoUrl = 'https://debonair-stilton-413.notion.site/40684f34c21981aa81cbcc200f6b4876';
 const portoLinkTxt = () => LANG === 'en' ? 'Open the full page (in Italian) →' : 'Scopri la scheda →';
-function portoPopup(s, i){
-  const L_ = LANG === 'en' ? 'en' : 'it';
-  return `<b>${i+1}. ${s[L_].name}</b>${s[L_].period}<br><a href="${portoUrl}" target="_blank" rel="noopener">${portoLinkTxt()}</a>`;
-}
-function renderPorto(){
-  const L_ = LANG === 'en' ? 'en' : 'it';
-  const el = document.getElementById('steps-porto');
-  if (el) el.innerHTML = portoStops.map((s,i) => `
-    <div class="step">
-      ${i < portoStops.length-1 ? '<div class="step-line"></div>' : ''}
-      <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
-      <div class="step-body"><b>${s[L_].name}</b><span>${s[L_].period} — ${s[L_].desc}</span><span><a href="${portoUrl}" target="_blank" rel="noopener">${portoLinkTxt()}</a></span></div>
-    </div>`).join('');
-  portoStops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(portoPopup(s,i)); });
-}
-function initMapPorto(){
-  if (mapPorto || typeof L === 'undefined') return;
-  mapPorto = L.map('map-porto', {zoomControl:true});
-  mapPorto.attributionControl.setPrefix(false);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(mapPorto);
-  const pins = [];
-  portoStops.forEach((s,i) => {
-    if (s.lat === undefined) return;
-    const pts = [[s.lat, s.lng]].concat(s.extra || []);
-    pts.forEach((pt, k) => {
-      const m = L.marker(pt, {icon: L.divIcon({className:'', html:`<div class="mk-stop mk-storia">${i+1}</div>`, iconSize:[24,24], iconAnchor:[12,12]})}).addTo(mapPorto);
-      m.bindPopup(portoPopup(s,i));
-      if (k === 0) s.marker = m;
-      pins.push(pt);
-    });
-  });
-  if (pins.length) mapPorto.fitBounds(pins, {padding:[34,34], maxZoom:15});
-}
 
 // ==========================================
 // PERCORSO STORICO DI GIUSY BONACCORSI (centro antico di Riposto)
@@ -1716,37 +1643,6 @@ const giusyStops = [
 ];
 const giusyUrl = 'https://debonair-stilton-413.notion.site/RIPOSTO-Percorso-Storico-40784f34c21981ce886ffab7fbac6a8e';
 const giusyLinkTxt = () => LANG === 'en' ? 'Open the historic route (in Italian) →' : 'Scopri il percorso storico →';
-let mapGiusy = null;
-function giusyPopup(s, i){
-  const L_ = LANG === 'en' ? 'en' : 'it';
-  return `<b>${i+1}. ${s[L_].name}</b>Percorso Storico · Giusy Elvira Maria Bonaccorso<br><a href="${giusyUrl}" target="_blank">${giusyLinkTxt()}</a>`;
-}
-function renderGiusy(){
-  const L_ = LANG === 'en' ? 'en' : 'it';
-  const el = document.getElementById('steps-giusy');
-  if (el) el.innerHTML = giusyStops.map((s,i) => `
-    <div class="step">
-      ${i < giusyStops.length-1 ? '<div class="step-line"></div>' : ''}
-      <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
-      <div class="step-body"><b>${s[L_].name}</b><span><a href="${giusyUrl}" target="_blank" rel="noopener">${giusyLinkTxt()}</a></span></div>
-    </div>`).join('');
-  giusyStops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(giusyPopup(s,i)); });
-}
-function initMapGiusy(){
-  if (mapGiusy || typeof L === 'undefined') return;
-  mapGiusy = L.map('map-giusy', {zoomControl:true});
-  mapGiusy.attributionControl.setPrefix(false);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(mapGiusy);
-  const pts = [];
-  giusyStops.forEach((s,i) => {
-    pts.push([s.lat, s.lng]);
-    const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'', html:`<div class="mk-stop mk-storia">${i+1}</div>`, iconSize:[24,24], iconAnchor:[12,12]})}).addTo(mapGiusy);
-    m.bindPopup(giusyPopup(s,i));
-    s.marker = m;
-  });
-  if (pts.length) mapGiusy.fitBounds(pts, {padding:[34,34], maxZoom:16});
-  L.polyline(pts, {color:'#6FA8BF', weight:2.5, opacity:0.8, dashArray:'4,6'}).addTo(mapGiusy);
-}
 
 // ==========================================
 // PERCORSO GNOMONICO: i 7 orologi solari (OS) del lungomare di Riposto, dalla
@@ -1794,35 +1690,171 @@ const gnomonStops = [
 ];
 const gnomonUrl = 'https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb';
 const gnomonLinkTxt = () => LANG === 'en' ? 'Open the full page (in Italian) →' : 'Scopri la scheda →';
-let mapGnomo = null;
-function gnomonPopup(s, i){
+
+// ==========================================
+// "STORIA": un'unica mappa con selettore, per i percorsi storico-culturali.
+// Ogni percorso è una voce di storiaTrails; per aggiungerne uno nuovo basta
+// un nuovo oggetto qui, senza toccare le funzioni di rendering qui sotto.
+// ==========================================
+const storiaTrails = [
+  {
+    id: 'giusy', pillIcon: '📜',
+    pill: {it:'Percorso Storico', en:'Historic Route'},
+    sectionLabel: {it:'IL PERCORSO STORICO', en:'THE HISTORIC ROUTE'},
+    title: {it:'Quattro tappe nel centro antico', en:'Four stops through the old town'},
+    intro: {it:'Dal Santuario della Sacra Lettera a Largo Bagni, nel centro antico di Riposto — a cura di Giusy Elvira Maria Bonaccorso.',
+            en:'From the Sanctuary of the Sacra Lettera to Largo Bagni, through Riposto\'s old town — curated by Giusy Elvira Maria Bonaccorso.'},
+    stops: giusyStops, polyline: true, url: giusyUrl, linkTxt: giusyLinkTxt,
+    subtitle: {it:'Percorso Storico · Giusy Elvira Maria Bonaccorso', en:'Historic Route · Giusy Elvira Maria Bonaccorso'},
+    notebox: {it:'📍 Le quattro tappe reali del Percorso Storico di Giusy Elvira Maria Bonaccorso, dal Santuario della Sacra Lettera a Largo Bagni, nel centro antico di Riposto — dalla sua tesi di laurea (Genova, 2025). <a href="https://debonair-stilton-413.notion.site/RIPOSTO-Percorso-Storico-40784f34c21981ce886ffab7fbac6a8e" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;">Testo completo su Notion →</a>',
+             en:'📍 The four real stops of Giusy Elvira Maria Bonaccorso\'s Historic Route, from the Sanctuary of the Sacra Lettera to Largo Bagni, in Riposto\'s old town — from her degree thesis (Genoa, 2025). <a href="https://debonair-stilton-413.notion.site/RIPOSTO-Percorso-Storico-40784f34c21981ce886ffab7fbac6a8e" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;">Full text on Notion →</a>'},
+    extraCards: [],
+  },
+  {
+    id: 'porto', pillIcon: '⚓',
+    pill: {it:'Porto Antico di Mascali', en:'Ancient Harbour of Mascali'},
+    sectionLabel: {it:'IL PORTO ANTICO DI MASCALI', en:'THE ANCIENT HARBOUR OF MASCALI'},
+    title: {it:'Millenni di storia', en:'Millennia of history'},
+    intro: {it:'Dal monte al mare: sei tappe nell’antico porto fluviale e cantieristico di Mascali, raccontato dall’arch. Santa Sorbello.',
+            en:'From the mountain to the sea: six stops in the ancient river port and shipyard of Mascali, told by architect Santa Sorbello.'},
+    stops: portoStops, polyline: false, url: portoUrl, linkTxt: portoLinkTxt, subtitle: null,
+    notebox: {it:'📍 Le torri di Malogrado non sono più in piedi: restano visibili i basamenti, in terreni privati e non accessibili. Sulla mappa è indicata la posizione presunta. Testi dal materiale dell’arch. Santa Sorbello.',
+             en:'📍 The Malogrado towers no longer stand: their bases are still visible, on private land and not accessible. The map shows their presumed location. Texts from the material of architect Santa Sorbello.'},
+    extraCards: [
+      {icon:'🗼', name:{it:'Sistema difensivo costiero', en:'Coastal defence system'}, meta:{it:'Arch. Santa Sorbello', en:'Arch. Santa Sorbello'},
+       desc:{it:'Le torri di guardia della Contea di Mascali/Riposto dal XII al XX secolo, a cura dell\'arch. Santa Sorbello, già Soprintendenza per i Beni Culturali e Ambientali di Catania.',
+             en:'The watchtowers of the County of Mascali/Riposto from the 12th to the 20th century, by architect Santa Sorbello, formerly of the Catania Heritage Office (Soprintendenza per i Beni Culturali e Ambientali).'},
+       link:'https://debonair-stilton-413.notion.site/3a384f34c2198159a70be8a3bf150d71', linkTxt:{it:'Scopri la scheda →', en:'Read the full card (in Italian) →'}},
+      {icon:'⚒️', name:{it:'Imprenditori', en:'Entrepreneurs'}, meta:{it:'Cantieri, armatori, vino e botti', en:'Shipyards, shipowners, wine and barrels'},
+       desc:{it:'Tra Otto e Novecento il porto di Riposto ospitava cantieri navali e compagnie di navigazione — e imbarcava il vino etneo verso il resto del Mediterraneo.',
+             en:'Between the 19th and 20th centuries the harbour of Riposto was home to shipyards and shipping companies — and shipped Etna wine across the Mediterranean.'},
+       link:'https://debonair-stilton-413.notion.site/3a384f34c21981c6bdeeed4d5581b0f7', linkTxt:{it:'Scopri la scheda →', en:'Read the full card (in Italian) →'}},
+      {icon:'🧭', name:{it:'6 Rivelazioni sul Mare di Riposto', en:'6 Revelations about the Sea of Riposto'}, meta:{it:'Una lettura rapida che unisce i due percorsi', en:'A short read tying it all together'},
+       desc:{it:'Un articolo breve che riunisce specie, porto antico e percorso storico — un buon punto di partenza prima di esplorare il museo per intero.',
+             en:'A short article bringing together the species, the ancient harbour and the historic route — a good place to start before exploring the full museum.'},
+       link:'https://debonair-stilton-413.notion.site/42084f34c21981399ff9c00538524754', linkTxt:{it:'Leggi l\'articolo →', en:'Read the article (in Italian) →'}},
+    ],
+  },
+  {
+    id: 'gnomo', pillIcon: '☀️',
+    pill: {it:'Lungomare Gnomonico', en:'Sundial Seafront'},
+    sectionLabel: {it:'IL LUNGOMARE GNOMONICO', en:'THE SUNDIAL SEAFRONT'},
+    title: {it:'Sette orologi solari verso il mare', en:'Seven sundials to the sea'},
+    intro: {it:'Dalla piazzetta della Sacra Lettera alla chiesa di Torre Archirafi, circa 3 km di lungomare ospitano sette orologi solari: per numero di strumenti, un caso che non ha eguali tra i lungomari del mondo. A cura dell\'Associazione Culturale Raccontare la Scienza.',
+            en:'From the Sacra Lettera square to the church of Torre Archirafi, about 3 km of seafront host seven sundials — by number of instruments, a case with no equal among the world\'s seafronts. Curated by the Raccontare la Scienza association.'},
+    stops: gnomonStops, polyline: false, url: gnomonUrl, linkTxt: gnomonLinkTxt, subtitle: null,
+    notebox: {it:'☀️ Il "Lungomare Gnomonico" è censito nell\'atlante internazionale degli orologi solari (Sundial Atlas), che ne riporta oltre 36.600 da 111 Stati: Riposto è la città con più orologi solari della Provincia di Catania. Testi del Dott. Salvatore Santoro, Associazione Raccontare la Scienza. <a href="https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;">Testo completo su Notion →</a>',
+             en:'☀️ The "Lungomare Gnomonico" is listed in the international sundial atlas (Sundial Atlas), which records over 36,600 sundials from 111 countries: Riposto has the highest number of any town in the Province of Catania. Texts by Dr. Salvatore Santoro, Raccontare la Scienza association. <a href="https://app.notion.com/p/43684f34c2198133830bc3c19afd3cbb" target="_blank" rel="noopener" style="color:var(--orange);font-weight:600;">Full text on Notion →</a>'},
+    extraCards: [
+      {icon:'🌐', name:{it:'Un ottavo strumento, ancora da collocare', en:'An eighth instrument, still to be placed'}, meta:{it:'Orologio solare equatoriale a sfera armillare', en:'Equatorial armillary-sphere sundial'},
+       desc:{it:'Ideato dal Prof. Gioacchino Copani e realizzato in acciaio dalla Ditta Marimass: destinato a uno dei quattro angoli alla base del Monumento ai Caduti in Mare, ancora in fase di completamento. Nell\'attesa è custodito nella sede del Circolo Ufficiali della Marina Mercantile.',
+             en:'Designed by Prof. Gioacchino Copani and built in steel by the Marimass company: meant for one of the four corners at the base of the Monument to the Fallen at Sea, still being completed. Meanwhile it is kept at the Circolo Ufficiali della Marina Mercantile.'},
+       link:null, linkTxt:null},
+    ],
+  },
+];
+
+let mapStoria = null, storiaLayerGroup = null, currentTrailId = storiaTrails[0].id;
+
+function trailOf(id){ return storiaTrails.find(t => t.id === id); }
+
+function trailPopupHtml(trail, s, i){
   const L_ = LANG === 'en' ? 'en' : 'it';
-  return `<b>${i+1}. ${s[L_].name}</b>${s[L_].place} · ${s[L_].period}<br><a href="${gnomonUrl}" target="_blank" rel="noopener">${gnomonLinkTxt()}</a>`;
+  const meta = [s[L_].place, s[L_].period].filter(Boolean).join(' · ') || (trail.subtitle ? trail.subtitle[L_] : '');
+  return `<b>${i+1}. ${s[L_].name}</b>${meta}<br><a href="${trail.url}" target="_blank" rel="noopener">${trail.linkTxt()}</a>`;
 }
-function renderGnomo(){
-  const L_ = LANG === 'en' ? 'en' : 'it';
-  const el = document.getElementById('steps-gnomo');
-  if (el) el.innerHTML = gnomonStops.map((s,i) => `
-    <div class="step">
-      ${i < gnomonStops.length-1 ? '<div class="step-line"></div>' : ''}
-      <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
-      <div class="step-body"><b>${s[L_].name}</b><span>${s[L_].place} · ${s[L_].period}</span><span>${s[L_].desc}</span><span><a href="${gnomonUrl}" target="_blank" rel="noopener">${gnomonLinkTxt()}</a></span></div>
-    </div>`).join('');
-  gnomonStops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(gnomonPopup(s,i)); });
-}
-function initMapGnomo(){
-  if (mapGnomo || typeof L === 'undefined') return;
-  mapGnomo = L.map('map-gnomo', {zoomControl:true});
-  mapGnomo.attributionControl.setPrefix(false);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(mapGnomo);
-  const pts = [];
-  gnomonStops.forEach((s,i) => {
-    pts.push([s.lat, s.lng]);
-    const m = L.marker([s.lat, s.lng], {icon: L.divIcon({className:'', html:`<div class="mk-stop mk-storia">${i+1}</div>`, iconSize:[24,24], iconAnchor:[12,12]})}).addTo(mapGnomo);
-    m.bindPopup(gnomonPopup(s,i));
-    s.marker = m;
+
+function drawTrailOnMap(trail){
+  if (!mapStoria) return;
+  if (storiaLayerGroup) mapStoria.removeLayer(storiaLayerGroup);
+  storiaLayerGroup = L.layerGroup().addTo(mapStoria);
+  const pins = [];
+  trail.stops.forEach((s,i) => {
+    if (s.lat === undefined) return;
+    const pts = [[s.lat, s.lng]].concat(s.extra || []);
+    pts.forEach((pt, k) => {
+      const m = L.marker(pt, {icon: L.divIcon({className:'', html:`<div class="mk-stop mk-storia">${i+1}</div>`, iconSize:[24,24], iconAnchor:[12,12]})}).addTo(storiaLayerGroup);
+      m.bindPopup(trailPopupHtml(trail, s, i));
+      if (k === 0) s.marker = m;
+      pins.push(pt);
+    });
   });
-  if (pts.length) mapGnomo.fitBounds(pts, {padding:[34,34], maxZoom:16});
+  if (trail.polyline) {
+    L.polyline(trail.stops.map(s => [s.lat, s.lng]), {color:'#6FA8BF', weight:2.5, opacity:0.8, dashArray:'4,6'}).addTo(storiaLayerGroup);
+  }
+  if (pins.length) mapStoria.fitBounds(pins, {padding:[34,34], maxZoom:16});
+}
+
+function renderTrailSteps(trail){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  const el = document.getElementById('steps-storia');
+  if (!el) return;
+  el.innerHTML = trail.stops.map((s,i) => {
+    const meta = [s[L_].place, s[L_].period].filter(Boolean).join(' · ') || (trail.subtitle ? trail.subtitle[L_] : '');
+    return `
+    <div class="step">
+      ${i < trail.stops.length-1 ? '<div class="step-line"></div>' : ''}
+      <div class="step-dot" style="font-weight:700;font-size:14px;">${i+1}</div>
+      <div class="step-body"><b>${s[L_].name}</b>${meta ? `<span>${meta}</span>` : ''}${s[L_].desc ? `<span>${s[L_].desc}</span>` : ''}<span><a href="${trail.url}" target="_blank" rel="noopener">${trail.linkTxt()}</a></span></div>
+    </div>`;
+  }).join('');
+  trail.stops.forEach((s,i) => { if (s.marker) s.marker.setPopupContent(trailPopupHtml(trail, s, i)); });
+}
+
+function renderTrailExtras(trail){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  const el = document.getElementById('trail-extra-cards');
+  if (!el) return;
+  el.innerHTML = (trail.extraCards || []).map(c => `
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon">${c.icon}</div>
+        <div><p class="card-name">${c.name[L_]}</p><p class="card-meta">${c.meta[L_]}</p></div>
+      </div>
+      <p class="card-desc">${c.desc[L_]}</p>
+      ${c.link ? `<a class="card-link" href="${c.link}" target="_blank">${c.linkTxt[L_]}</a>` : ''}
+    </div>`).join('');
+}
+
+function renderTrailHeader(trail){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  const lab = document.getElementById('trail-section-label'); if (lab) lab.textContent = trail.sectionLabel[L_];
+  const ti = document.getElementById('trail-title'); if (ti) ti.textContent = trail.title[L_];
+  const intro = document.getElementById('trail-intro'); if (intro) intro.textContent = trail.intro[L_];
+  const nb = document.getElementById('trail-notebox'); if (nb) nb.innerHTML = trail.notebox[L_];
+}
+
+function renderTrailPills(){
+  const L_ = LANG === 'en' ? 'en' : 'it';
+  const el = document.getElementById('trail-pills');
+  if (!el) return;
+  el.innerHTML = storiaTrails.map(tr => `<button class="trail-pill${tr.id === currentTrailId ? ' active' : ''}" onclick="selectTrail('${tr.id}')">${tr.pillIcon} ${tr.pill[L_]}</button>`).join('');
+}
+
+function selectTrail(id){
+  currentTrailId = id;
+  const trail = trailOf(id);
+  renderTrailPills();
+  renderTrailHeader(trail);
+  drawTrailOnMap(trail);
+  renderTrailSteps(trail);
+  renderTrailExtras(trail);
+}
+
+function renderStoria(){
+  const trail = trailOf(currentTrailId);
+  renderTrailPills();
+  renderTrailHeader(trail);
+  renderTrailSteps(trail);
+  renderTrailExtras(trail);
+}
+
+function initMapStoria(){
+  if (mapStoria || typeof L === 'undefined') return;
+  mapStoria = L.map('map-storia', {zoomControl:true});
+  mapStoria.attributionControl.setPrefix(false);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(mapStoria);
+  drawTrailOnMap(trailOf(currentTrailId));
 }
 
 const list = document.getElementById('specie-list');
@@ -2048,10 +2080,8 @@ function showTab(name){
     setTimeout(() => { if (map) map.invalidateSize(); }, 60);
   }
   if (name === 'storia') {
-    initMapGiusy();
-    initMapPorto();
-    initMapGnomo();
-    setTimeout(() => { if (mapGiusy) mapGiusy.invalidateSize(); if (mapPorto) mapPorto.invalidateSize(); if (mapGnomo) mapGnomo.invalidateSize(); }, 60);
+    initMapStoria();
+    setTimeout(() => { if (mapStoria) mapStoria.invalidateSize(); }, 60);
   }
 }
 
@@ -2120,7 +2150,7 @@ function setLang(l){
   document.getElementById('avvisi-btn').textContent = watchId !== null ? t('alertsOn') : t('alerts');
   document.getElementById('install-text').textContent = isIOS ? t('installIOS') : t('install');
   document.getElementById('nearest-box').classList.remove('show');
-  renderSpecie(); renderSteps(); renderGiusy(); renderPorto(); renderGnomo();
+  renderSpecie(); renderSteps(); renderStoria();
   stops.forEach(s => { if (s.marker) s.marker.setPopupContent(popupHtml(s)); });
   try { aggiornaAstro(); } catch(e){}
 }
