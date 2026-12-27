@@ -2161,5 +2161,6 @@ if (!linguaIniziale) linguaIniziale = /^it\b/i.test(navigator.language || '') ? 
 setLang(linguaIniziale);
 </script>
 
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(e){console.warn('[PWA]',e);});</script>
 </body>
 </html>
